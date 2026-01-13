@@ -1,0 +1,61 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+
+  "logo": {
+    "type": "file",
+    "source": "/home/durvankur/.config/fastfetch/berserk_logo.txt"
+  },
+
+  "display": {
+    "separator": " ❯ ",
+    "color": {
+      "title": "red",
+      "keys": "red",
+      "values": "white"
+    }
+  },
+
+  "modules": [
+    {
+      "type": "title",
+      "key": "User",
+      "format": "{user-name}"
+    },
+    {
+      "type": "title",
+      "key": "Hostname",
+      "format": "{host-name}"
+    },
+    {
+      "type": "host",
+      "key": "Model"
+    },
+    {
+      "type": "os",
+      "format": "{pretty-name} {version-id} {arch}"
+    },
+    "kernel",
+    "uptime",
+    "processes",
+    {
+      "type": "wm",
+      "key": "Window Manager"
+    },
+    "shell",
+    {
+      "type": "terminal",
+      "key": "Terminal",
+      "format": "{pretty-name} {version}"
+    },
+    {
+      "type": "packages",
+      "key": "Packages",
+      "format": "{all}"
+    },
+    {
+      "type": "memory",
+      "key": "Memory",
+      "format": "{used} / {total}"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+# No extra blank line
+add_newline = false
+
+# Clean single-line prompt (NO username)
+format = "$directory$git_branch$git_state$git_status$character"
+
+# ───── Prompt Symbol (Your Name) ─────
+[character]
+success_symbol = "[DurvaXD](bold red) "
+error_symbol   = "[DurvaXD](bold red) "
+
+# ───── Directory ─────
+[directory]
+truncation_length = 3
+style = "bold cyan"
+
+# ───── Git Branch ─────
+[git_branch]
+symbol = " "
+style = "bold purple"
+
+# ───── Git Status ─────
+[git_status]
+style = "bold yellow"
+
+# ───── Git State ─────
+[git_state]
+style = "bold red"
+
+# ───── Disable noise ─────
+[cmd_duration]
+disabled = true
+
+[time]
+disabled = true
+
+[username]
+disabled = true
+

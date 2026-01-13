@@ -1,0 +1,231 @@
+@theme "/dev/null"
+@import "colors.rasi"
+
+configuration {
+	modi: "window,run,drun";
+	display-drun: "Applications";
+	display-window: "Windows";
+	display-run: "Run";
+	drun-display-format: "{icon} {name}";
+	font: "JetBrainsMono Nerd Font 10";
+	show-icons: true;
+	icon-theme: "Colloid";
+}
+
+textbox-prompt {
+    enabled: false;
+}
+
+
+window {
+    /* properties for window widget */
+    transparency:                "real";
+    location:                    center;
+    anchor:                      center;
+    fullscreen:                  false;
+    width:                       1000px;
+    x-offset:                    0px;
+    y-offset:                    0px;
+
+    /* properties for all widgets */
+    enabled:                     true;
+    border:			 2px solid;
+    border-color:		 #5a0000;
+    border-radius:               15px;
+    cursor:                      "default";
+    background-color:            @on-primary-fixed;
+}
+
+mainbox {
+    enabled:                     true;
+    spacing:                     0px;
+    background-color:            transparent;
+    orientation:                 horizontal;
+    children:                    [ "imagebox", "listbox" ];
+}
+
+listview {
+    scrollbar: false;
+}
+
+imagebox {
+    padding:          24px;
+    background-image: url("/home/durvankur/.config/rofi/wallpapers/guts_sitting.jpg", height);
+
+    background-color: rgba(0, 0, 0, 0.35);
+    border-radius:    15px 0px 0px 15px;
+    border:           1px solid;
+    border-color:     #5a0000;
+    orientation:      vertical;
+    children:         [ "inputbar", "dummy", "mode-switcher" ];
+}
+
+listbox {
+    spacing:                     20px;
+    padding:                     20px;
+    background-color:            transparent;
+    orientation:                 vertical;
+    children:                    [ "message", "listview" ];
+}
+
+dummy {
+    background-color:            transparent;
+}
+
+inputbar {
+    enabled: true;
+    background-color: transparent;
+    spacing: 0px;
+    padding: 10px;
+    border-radius: 14px;
+    children: [ "entry" ];
+}
+
+textbox-prompt-colon {
+    enabled:                     true;
+    expand:                      false;
+    str:                         "  ";
+    background-color:            inherit;
+    text-color:                  inherit;
+}
+
+entry {
+    padding:                     12px 16px;
+    border-radius:               12px;
+    background-color:            rgba(20, 20, 20, 0.9);
+    text-color:                  #ffffff;
+    placeholder:                 "Search";
+}
+
+mode-switcher{
+    enabled:                     true;
+    spacing:                     20px;
+    background-color:            transparent;
+    text-color:                  @primary-fixed;
+}
+button {
+    padding:                     10px 18px;
+    border-radius:               12px;
+    background-color:            rgba(25, 25, 25, 0.9);
+    text-color:                  #e5e7eb;
+}
+
+button selected {
+    background-color:            #5a0000;
+    text-color:                  #ffffff;
+}
+listview {
+    enabled:                     true;
+    columns:                     1;
+    lines:                       8;
+    cycle:                       true;
+    dynamic:                     true;
+    scrollbar:                   false;
+    layout:                      vertical;
+    reverse:                     false;
+    fixed-height:                true;
+    fixed-columns:               true;
+    
+    spacing:                     10px;
+    background-color:            transparent;
+    text-color:                  @on-surface;
+    cursor:                      "default";
+}
+
+element {
+    enabled:                     true;
+    spacing:                     15px;
+    padding:                     8px;
+    border-radius:               10px;
+    background-color:            transparent;
+    text-color:                  @on-surface;
+    cursor:                      pointer;
+}
+element normal.normal {
+    background-color:            inherit;
+    text-color:                  inherit;
+}
+element normal.urgent {
+    background-color:            @error;
+    text-color:                  @on-surface;
+}
+
+/* ---------- ELEMENT STATES ---------- */
+
+/* Normal elements */
+element normal.normal {
+    background-color: transparent;
+    text-color: @on-surface;
+}
+
+element normal.active {
+    background-color: @primary;
+    text-color: @on-surface;
+}
+
+element normal.urgent {
+    background-color: @error;
+    text-color: @on-error;
+}
+
+/* ---------- SELECTED ELEMENTS ---------- */
+
+element selected.normal {
+    background-color: @primary;
+}
+
+element selected.active {
+    background-color: @error;
+}
+
+element selected.urgent {
+    background-color: @error;
+}
+
+/* ---------- ICONS ---------- */
+
+element-icon {
+    background-color: transparent;
+    text-color: inherit;
+    size: 32px;
+    cursor: inherit;
+}
+
+/* Selected icon color (important) */
+element-icon selected {
+    text-color: #ffffff;
+}
+
+/* ---------- TEXT ---------- */
+
+element-text {
+    background-color: transparent;
+    text-color: @on-surface;
+    cursor: inherit;
+    vertical-align: 0.5;
+    horizontal-align: 0.0;
+}
+
+/* 🔥 SELECTED TEXT — THIS FIXES YOUR ISSUE */
+element-text selected {
+    text-color: #ffffff;
+    font: "JetBrainsMono Nerd Font Bold 10";
+}
+
+message {
+    background-color:            transparent;
+}
+textbox {
+    padding:                     15px;
+    border-radius:               10px;
+    background-color:            @on-primary;
+    text-color:                  @on-surface;
+    vertical-align:              0.5;
+    horizontal-align:            0.0;
+}
+error-message {
+    padding:                     15px;
+    border-radius:               20px;
+    background-color:            @on-primary;
+    text-color:                  @on-surface;
+}

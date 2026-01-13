@@ -1,0 +1,23 @@
+# Caches & junk
+.cache/
+*.log
+
+# Browsers & apps
+.config/BraveSoftware/
+.config/discord/
+.config/Spotify/
+.config/Electron/
+.config/obsidian/
+
+# Desktop / auto-generated
+.config/pulse/
+.config/gtk-*/
+.config/Thunar/
+.config/systemd/
+
+# Editors
+.config/Code/
+.config/code-oss/
+
+# File managers / misc
+.config/recently-used.xbel
